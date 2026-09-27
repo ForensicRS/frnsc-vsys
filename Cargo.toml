@@ -1,0 +1,21 @@
+[package]
+name = "frnsc-vsys"
+version = "0.1.0"
+authors = ["ForensicRS contributors"]
+keywords = ["forensic", "partition", "gpt", "mbr", "disk-image"]
+categories = ["parsing", "filesystem"]
+description = "Pure rust volume system (MBR/EBR, GPT) FormatFactory for forensic-rs"
+license = "MIT"
+edition = "2021"
+repository = "https://github.com/ForensicRS/frnsc-vsys"
+# Test artifacts are fetched by forensic-testenv, never committed or published.
+exclude = ["/artifacts"]
+
+[dependencies]
+forensic-rs = "0.14"
+
+[dev-dependencies]
+# Resolved by the forensic-bootstrap workspace. When this crate gets its own CI outside the
+# workspace, switch to the git form (the workspace patches it back to the local copy):
+#   forensic-testdata = { git = "https://github.com/ForensicRS/forensic-testenv" }
+forensic-testdata = { workspace = true }
