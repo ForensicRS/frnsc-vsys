@@ -90,6 +90,10 @@ fn sniff(file: &mut dyn VirtualFile, max_entries: u64) -> ProbeScore {
 }
 
 impl FormatFactory for VolumeSystemFactory {
+    fn version(&self) -> &str {
+        env!("CARGO_PKG_VERSION")
+    }
+
     fn name(&self) -> &'static str {
         "vsys"
     }
